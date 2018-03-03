@@ -139,8 +139,8 @@ We first split the linear peaks into one file for each chromosome:
 ```
 for chromosome in $(echo $chromosomes | tr "," "\n")
 do
-    grep "${chromosome}\s" macs_peaks.narrowPeak > macs_peaks_chr${chromosome}.bed
-    graph_peak_caller linear_peaks_to_fasta macs_peaks_chr${chromosome}.bed $linear_genome_fasta_file  macs_sequences_chr${chromosome}.fasta
+    grep "^${chromosome}\s" peaks.narrowPeak > macs_peaks_chr${chromosome}.bed
+    graph_peak_caller linear_peaks_to_fasta peaks_chr${chromosome}.bed $linear_genome_fasta_file  macs_sequences_chr${chromosome}.fasta
 done
 ```
 
