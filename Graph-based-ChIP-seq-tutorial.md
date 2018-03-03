@@ -1,4 +1,4 @@
-This guide describes how to use Graph Peak Caller and *vg* to run a whole graph-based ChIP-seq pipeline by doing Peak Calling on each chromosome and merging the results. This guide is aimed at advanced users, and assumes the users to be comfortable using the command line. Note that Graph Peak Caller and vg also can be used on a set of pre-built graphs using through your web browser at [https://hyperbrowser.uio.no/graph-peak-caller](https://hyperbrowser.uio.no/graph-peak-caller). 
+This guide describes how to use Graph Peak Caller and *vg* to run a whole graph-based ChIP-seq pipeline by doing Peak Calling on each chromosome and merging the results. This guide is aimed at advanced users, and assumes the users to be comfortable using the command line. Note that Graph Peak Caller and vg more easily can be used on a set of pre-built graphs through a Galaxy installation at [https://hyperbrowser.uio.no/graph-peak-caller](https://hyperbrowser.uio.no/graph-peak-caller). 
 
 # Prerequsites
 * You need to have your own vg graphs or use one of the graphs that we provide (see below).
@@ -120,4 +120,32 @@ done
 ```
 
 This should only take a few minutes, even for big chromosomes.
+
+## Optional: Merge your peaks into a single fasta file
+You now have a set of peaks for each chromosome. We can merge these into a single sorted file of all peaks:
+```
+graph_peak_caller concatenate_sequence_files $chromosomes all_peaks.fasta 
+```
+
+## Optional: Compare your peaks with peaks found by Macs2
+You might be interested in validating your results by comparing the peaks to peaks found by Macs2 on a linear reference genome. This is possible as long as you have Macs2 peaks that have been called using the same linear reference genome that goes through your graph.
+
+You will need a linear genome fasta reference file (indexed):
+```
+linear_genome_fasta_file="dm3.fasta"
+```
+
+We first split the linear peaks into one file for each chromosome:
+```
+for chromosome in $(echo $chromosomes | tr "," "\n")
+do
+    grep "${chromosome}\s" macs_peaks.narrowPeak > macs_peaks_chr${chromosome}.bed
+    graph_peak_caller linear_peaks_to_fasta macs_peaks_chr${chromosome}.bed $linear_genome_fasta_file  macs_sequences_chr${chromosome}.fasta
+done
+```
+
+Assuming you are still in the same directory where your peak calling results and Macs2 peak result files are, you can now run the analysis:
+```
+graph_peak_caller analyse_peaks_whole_genome $chromosomes ./ . out_file_name
+```
 
