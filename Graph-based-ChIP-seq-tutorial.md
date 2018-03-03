@@ -71,3 +71,13 @@ If you are using the 1000 genomes human graph, you can use this:
 ```
 chromosomes="1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,X"
 ```
+
+### Run peak calling until p-values are computed
+```
+for chromosome in $(echo $chromosomes | tr "," "\n")
+do
+    graph_peak_caller callpeaks_whole_genome $chromosome $graph_dir/ $graph_dir/ \
+            $graph_dir/linear_map_ filtered.json filtered.json "" False \
+            $fragment_length $read_length True $unique_reads $genome_size &
+done
+```
