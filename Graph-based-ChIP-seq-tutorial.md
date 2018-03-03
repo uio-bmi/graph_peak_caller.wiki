@@ -6,7 +6,7 @@ This guide describes how to use Graph Peak Caller and *vg* to run a whole graph-
 * You need to have [vg](https://github.com/vgteam/vg) installed on your system. 
 * This guide assumes you have single-ended reads.
 
-# Step 1: Prepare your graphs
+## Step 1: Prepare your graphs
 Since we are doing peak calling for a species, we want to have one graph for every chromosomes. This let's us run peak calling on every chromosome independently (and in parallel) and merge the results in the end. 
 
 * If you want to use our prebuilt and preprocessed graphs for either Drosophila Melanogaster, Human or Arabidopsis Thaliana, these can be downloaded by clicking on one of the links below.
@@ -17,7 +17,7 @@ Since we are doing peak calling for a species, we want to have one graph for eve
 
 The rest of this tutorial assumes you are using the *Drosophila Melanogaster* graphs. If you are using other graphs, all these steps will be similar, except that you will need to change the list of chromosomes we use with the relevant chromosomes for your set of graphs.
 
-# Step 2: Initing parameters
+## Step 2: Initing parameters
 We will init some required parameters by assigning them to variables. This way, we don't need to write them many times in the rest of the pipeline. Run these lines on your command line:
 
 ```
@@ -31,10 +31,10 @@ If you don't know the fragment length of your raw reads and you don't care about
 `graph_dir` should be the directory where you have all your graph files (.nobg files, vg json files etc).
 
 
-# Step 3 (Optional): Filter/trim you raw reads
+## Step 3 (Optional): Filter/trim you raw reads
 You might want to filter/trim your raw ChIP-seq reads in order to remove adapters and parts of reads with low quality. You can e.g. use [Trim Galore](https://github.com/FelixKrueger/TrimGalore/blob/master/Docs/Trim_Galore_User_Guide.md) to do this. 
 
-# Step 4: Map reads to the graph
+## Step 4: Map reads to the graph
 Assuming you have your reads in reads.fq, we simply call `vg map` to map our reads to the graph:
 ```
 vg map -f reads.fq -x $graph_dir/wg.xg -g $graph_dir/wg.gcsa > mapped.gam
@@ -43,4 +43,31 @@ Change wg.xg and wg.gcsa to the file names of your indices. Mapping typically ta
 
 If you also have a set of control reads, this is the time to also map these.
 
-#
+## Step 5: Filter your mapped reads
+`mapped.gam` now contains all your reads, also those that dit not map well. We use `vg filter` to filter out bad mappings:
+```
+vg filter -r 0.95 -s 2.0 -q 60 -fu mapped.gam > filtered.gam
+```
+
+Again, you can play around with the different parameters of `vg filter`. We don't go into details on what these mean here. If you have a control track, make sure to also filter that.
+
+## Step 6: Convert your filtered reads to json
+Graph Peak Caller only accepts mapped reads in JSON format, since Python Proto is very slow compared to JSON. Converting to json using vg is simple:
+```
+vg view -aj filtered.gam > filtered.json
+```
+
+## Step 7: Run peak calling
+We are finally ready to start peak calling. Since we have multiple chromosomes, we will do this in two steps. We will first predict p-values on each chromosome, and then run peak calling using these p-values (in order to do correct multiple testing adjustment). You can choose to only run peak calling on a few chromosomes if you want to speed things up.
+
+We will store our list of chromosomes in a variable in order to write less. Note that this list needs to match your graphs. If your graphs are called 1.nobg, 2.nobg,... etc, your list will be "1,2,... etc". If your graphs are called chr1.nobg, chr2.nobg,... etch, your list will be "chr1,chr2,... etc".
+
+If you are using the Drosophila Melanogaster graph, this will give you the complete set of chromosomes:
+```
+chromosomes="chr3R,chr3L,chr2R,chr2L,chrX,chr4"
+```
+
+If you are using the 1000 genomes human graph, you can use this:
+```
+chromosomes="1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,X"
+```
