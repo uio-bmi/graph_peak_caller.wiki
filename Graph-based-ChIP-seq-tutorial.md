@@ -72,7 +72,22 @@ If you are using the 1000 genomes human graph, you can use this:
 chromosomes="1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,X"
 ```
 
+
+
 ### Run peak calling until p-values are computed
+Since we are splitting the Peak Calling into separate processes for each chromosome, wee ned to send in the total number of unique reads (for all chromosomes) and total genome size in order for the peak caller to correctly predict the background signal. If you do not know the total number of unique reds you have, this hacky one-liner will give you that:
+```
+unique_reads=$(pcregrep -o1 '"sequence": "([ACGTNacgtn]{20,})"' filtered.json | sort | uniq | wc -l)
+```
+
+Also, set `genome_size` to the "linear genome size". You can use 3000000000 for the human graph and 98000000 for Drosohilia Melanogaster:
+```
+genome_size=98000000
+```
+
+Make sure that $fragment_length and  $read_length that we created at the beginning of this tutorial are still set.
+
+You can now start peak calling for all your chromosomes by running the following. Note the `&` which will start peak calling as a separate process for each chromosome. Omit it if you do not want to run in parallel. If you have a control track, change the second `filtered.json` with the name of your control reads and change `False` to `True`. You always type `graph_peak_caller callpeaks_whole_genome` for an overview of the parameters.
 ```
 for chromosome in $(echo $chromosomes | tr "," "\n")
 do
@@ -81,3 +96,6 @@ do
             $fragment_length $read_length True $unique_reads $genome_size &
 done
 ```
+
+On human, this can take a few hours. On Drosophila Melanogaster, this should take about half an hour for the biggest chromosome.
+
