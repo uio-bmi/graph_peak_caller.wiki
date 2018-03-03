@@ -111,11 +111,8 @@ You now have a set of files containing the pvalues. In the final step, we are si
 ```
 for chromosome in $(echo $chromosomes | tr "," "\n")
 do
-	graph_peak_caller callpeaks_whole_genome_from_p_values $chromosome $chromosome \
-		$graph_dir/ \
-		$graph_dir/ \
-		$graph_dir/linear_map_ \
-		filtered.json filtered.json "" False $fragment_length $read_length &
+	graph_peak_caller callpeaks_whole_genome_from_p_values \
+                $chromosome $graph_dir/ "" False $fragment_length $read_length &
 done
 ```
 
