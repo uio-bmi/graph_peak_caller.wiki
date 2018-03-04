@@ -59,7 +59,10 @@ Graph Peak Caller only accepts mapped reads in JSON format, since Python Proto i
 vg view -aj filtered.gam > filtered.json
 ```
 
-## Step 7: Run peak calling
+## Step 7: Split reads by chromosome
+
+
+## Step 8: Run peak calling
 We are finally ready to start peak calling. Since we have multiple chromosomes, we will do this in two steps. We will first predict p-values on each chromosome, and then run peak calling using these p-values (in order to do correct multiple testing adjustment). You can choose to only run peak calling on a few chromosomes if you want to speed things up.
 
 We will store the list of chromosomes that we want to do peak calling on in a variable, in order to write less code later. Note that this list needs to match your graph names: If your graphs are called 1.nobg, 2.nobg,... etc, your list will be "1,2,... etc". If your graphs are called chr1.nobg, chr2.nobg,... etch, your list will be "chr1,chr2,... etc". If you created vg graphs yourself, the names will depend on your input vcf and fasta file.
