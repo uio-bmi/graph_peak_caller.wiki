@@ -1,6 +1,6 @@
-vg has a [very good guide](https://github.com/vgteam/vg/wiki/working-with-a-whole-genome-variation-graph) for creating whole-genome graphs from a vcf file and a linear reference.
+If you have your own set of variants (snps/indels), then vg has a [very good guide](https://github.com/vgteam/vg/wiki/working-with-a-whole-genome-variation-graph) for creating whole-genome graphs from a vcf file and a linear reference.
 
-The following assumes you have created your graphs following the above vg tutorial, and now have one vg graph for each chromosome. We will now convert these to Offset Based Graphs and produce the necessary files needed in order to run a whole-genome ChIP-seq experiment.
+The following assumes you have created your graphs following that vg tutorial, and now have one vg graph for each chromosome. We will now convert these to Offset Based Graphs and produce the necessary files needed in order to run a whole-genome ChIP-seq experiment.
 
 This tutorial assumes you are having chromosomes 1-5. If you have something else, simply change `seq 1 5` to what you have (for human, you can use `seq 1 22; echo X; echo Y`).
  
