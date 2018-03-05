@@ -63,7 +63,10 @@ vg view -aj filtered.gam > filtered.json
 This cantake 10-20 minutes.
 
 ## Step 7: Split reads by chromosome
-
+To be able to distribute the peak calling to one process for each chromosome, we split our filtered alignments into one file for each chromosome:
+```
+graph_peak_caller split_vg_json_reads_into_chromosomes $chromosomes filtered.json $graph_dir
+```
 
 ## Step 8: Run peak calling
 We are finally ready to start peak calling. Since we have multiple chromosomes, we will do this in two steps. We will first predict p-values on each chromosome, and then run peak calling using these p-values (in order to do correct multiple testing adjustment). You can choose to only run peak calling on a few chromosomes if you want to speed things up.
@@ -80,15 +83,20 @@ If you are using our 1000 genomes human graphs, you can use this:
 chromosomes="1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,X"
 ```
 
+For Arabidopsis Thaliana, use:
+```
+chromosomes="1,2,3,4,5"
+```
+
 ### Run peak calling until p-values are computed
-Since we are splitting the Peak Calling into separate processes for each chromosome, we ned to send in the total number of unique reads (for all chromosomes) and total genome size in order for the peak caller to correctly predict the background signal. If you do not know the total number of unique reds you have, this one-liner will give you that in a few minutes:
+Since we are splitting the peak calling into a separate process for each chromosome, we ned to send in the total number of unique reads (for all chromosomes) and total genome size in order for Graph Peak Caller to correctly predict the background signal. Run this to get the number of unique reads:
 ```
 unique_reads=$(pcregrep -o1 '"sequence": "([ACGTNacgtn]{20,})"' filtered.json | sort | uniq | wc -l)
 ```
 
-Also, set `genome_size` to the "linear genome size". You can use 3100000000 for the human graph and 98000000 for Drosohilia Melanogaster:
+Also, set `genome_size` to the "linear genome size". You can use 3100000000 for the human graph, 135000000 for Arabidopsis Thaliana and 98000000 for Drosohilia Melanogaster
 ```
-genome_size=98000000
+genome_size=98000000  # Change to correct number for the species you are using
 ```
 
 Make sure that the $fragment_length and $read_length that we created at the beginning of this tutorial are still set:
@@ -97,22 +105,22 @@ echo $fragment_length
 echo $read_length
 ```
 
-You can now start peak calling for all your chromosomes by running the following script. Note the `&` at the end of the line, which means that peak calling for each chromosome will start as a separate background process. Omit this if you do not want to run each chromosome in parallel. If you have a control track, change the second `filtered.json` to the name of your control read file, and change `False` to `True`. You can always type `graph_peak_caller callpeaks_whole_genome` for an overview of the different parameters.
+You can now start peak calling for all your chromosomes by running the following script. Note the `&` at the end of the line, which means that peak calling for each chromosome will start as a separate background process. Omit this if you do not want to run each chromosome in parallel. If you have a control track, change the second `filtered.json` to the name of your control read file (without file ending), and change `False` to `True`. You can always type `graph_peak_caller callpeaks_whole_genome` for an overview of the different parameters.
 ```
 for chromosome in $(echo $chromosomes | tr "," "\n")
 do
     graph_peak_caller callpeaks_whole_genome $chromosome $graph_dir/ $graph_dir/ \
-            $graph_dir/linear_map_ filtered.json filtered.json "" False \
+            $graph_dir/linear_map_ filtered_ filtered_ "" False \
             $fragment_length $read_length True $unique_reads $genome_size &
 done
 ```
 
-On the human reference graph, this will take several hours. On Drosophila Melanogaster, this should take about half an hour for the biggest chromosome.
+On the human reference graph, this will take several hours. On Drosophila Melanogaster, this should take about half an hour for the biggest chromosome and only a few minutes for small ones.
 
 Wait until all chromosomes have finished before continuing.
 
-### Final step, run callpeaks from pvalues:
-You now have a set of files containing the pvalues. In the final step, we are simply computing q-values (adjusted pvalues) for each chromosome, using all the pvalues:
+### Final step, run callpeaks from p-values:
+You now have a set of files containing the p-values. In the final step, we are simply computing q-values (adjusted p-values) for each chromosome, using all the p-values:
 
 ```
 for chromosome in $(echo $chromosomes | tr "," "\n")
@@ -122,7 +130,7 @@ do
 done
 ```
 
-This should only take a few minutes, even for big chromosomes.
+This should only take a few minutes, even for the big chromosomes.
 
 ## Optional: Merge your peaks into a single fasta file
 You now have a set of peaks for each chromosome. We can merge these into a single sorted file of all peaks:
@@ -135,7 +143,7 @@ You might be interested in validating your results by comparing the peaks to pea
 
 You will need a linear genome fasta reference file (indexed):
 ```
-linear_genome_fasta_file="dm3.fasta"
+linear_genome_fasta_file="$graph_dir/dm3.fasta"
 ```
 
 We first split the linear peaks into one file for each chromosome:
@@ -151,4 +159,3 @@ Assuming you are still in the same directory where your peak calling results and
 ```
 graph_peak_caller analyse_peaks_whole_genome $chromosomes ./ . out_file_name
 ```
-
