@@ -13,7 +13,7 @@ Since we are doing peak calling against the whole genome of a species, we want t
   - [Human whole-genome Graph](). **Warning**: Requires at least 70 GB of RAM to use. Also, a typical ChIP-seq experiment can take hours.
   - [Drosophila Melanogaster]()
   - [Arabidopsis Thaliana]()
-* If you want to use your own vg graph files or build your own graphs from scratch, e.g. using a vcf, follow [this tutorial]()
+* If you want to use your own vg graph files or build your own graphs from scratch, e.g. using a vcf, follow [this tutorial](https://github.com/uio-bmi/graph_peak_caller/wiki/Building-you-own-graphs-from-scratch-preparing-them-for-Graph-Peak-Caller)
 
 After downloading, make sure you extract the files.
 
