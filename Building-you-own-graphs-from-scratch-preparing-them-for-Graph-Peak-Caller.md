@@ -40,6 +40,7 @@ for chr in $(seq 16 21; echo X; echo Y);
 do
     graph_peak_caller find_linear_path $chr.json $chr.nobg $chr ${chr}_linear_pathv2.interval &
 done
+```
 
 You now have all the required data you need in order to do a full [graph-based ChIP-seq experiment](https://github.com/uio-bmi/graph_peak_caller/wiki/Graph-based-ChIP-seq-tutorial).
 
