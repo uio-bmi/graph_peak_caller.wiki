@@ -2,12 +2,12 @@ This guide describes how to use Graph Peak Caller and *vg* to run a whole graph-
 
 # Prerequsites
 * You need to have your own vg graphs or use one of the graphs that we provide (see below).
-* Note that if you want to work on a whole-genome human reference graphs, you should have at least 70 GB of RAM available (this is the size of the vg indices when loaded into memory). Drosophila Melanogaster and Arabidopsis Thaliana requires much less RAM, and a typical laptop will suffice to follow this tutorial for one those species.
+* Note that if you want to work on the whole-genome human reference graphs, you should have at least 70 GB of RAM available (this is the size of the vg indices when loaded into memory). Drosophila Melanogaster and Arabidopsis Thaliana requires much less RAM, and a typical laptop will suffice to follow this tutorial for one those species.
 * You need to have [vg](https://github.com/vgteam/vg) installed on your system. 
 * This guide assumes you have single-ended reads.
 
 ## Step 1: Prepare your graphs
-Since we are doing peak calling for a species, we want to have one graph for every chromosomes. This let's us run peak calling on every chromosome independently (and in parallel) and merge the results in the end. 
+Since we are doing peak calling against the whole genome of a species, we want to use one graph for every chromosome. This enables us to do peak calling on every chromosome independently (and in parallel) and merge the results in the end. 
 
 * If you want to use our prebuilt and preprocessed graphs for either Drosophila Melanogaster, Human or Arabidopsis Thaliana, these can be downloaded by clicking on one of the links below.
   - [Human whole-genome Graph](). **Warning**: Requires at least 70 GB of RAM to use. Also, a typical ChIP-seq experiment can take hours.
@@ -15,7 +15,9 @@ Since we are doing peak calling for a species, we want to have one graph for eve
   - [Arabidopsis Thaliana]()
 * If you want to use your own vg graph files or build your own graphs from scratch, e.g. using a vcf, follow [this tutorial]()
 
-The rest of this tutorial assumes you are using the *Drosophila Melanogaster* graphs. If you are using other graphs, all these steps will be similar, except that you will need to change the list of chromosomes we use with the relevant chromosomes for your set of graphs.
+After downloading, make sure you extract the files.
+
+The rest of this tutorial assumes you are using the *Drosophila Melanogaster* graphs. If you are using other graphs, all the following steps will be similar, except that you will need to change the list of chromosomes we use with the relevant chromosomes for your set of graphs.
 
 ## Step 2: Initing parameters
 We will init some required parameters by assigning them to variables. This way, we don't need to write them many times in the rest of the pipeline. Run these lines on your command line:
@@ -23,10 +25,10 @@ We will init some required parameters by assigning them to variables. This way, 
 ```
 read_length=50  # Change this number to the read length of your raw reads
 fragment_length=230  # Change this number to the fragment length of your raw reads
-graph_dir=path/to/your/graphs/
+graph_dir=path/to/your/graphs/  # This is where you extracted the graphs
 ```
 
-Use read length 50 and fragment 230 if you want to use our Drosophila Melanogaster example data. If you don't know the fragment length of your raw reads and you don't care about perfect results, you can choose an arbitrary number (e.g. 200). You can also use `macs predictd -t you_reads.fq` to let macs predict the fragment length. 
+Use read length 50 and fragment 240 if you want to use our Drosophila Melanogaster example data. If you don't know the fragment length of your raw reads and you don't care about perfect results, you can choose an arbitrary number (e.g. 200). You can also use `macs predictd -t you_reads.fq` to let Macs predict the fragment length. 
 
 `graph_dir` should be the directory where you have all your graph files (.nobg files, vg json files etc).
 
@@ -35,15 +37,15 @@ Use read length 50 and fragment 230 if you want to use our Drosophila Melanogast
 You might want to filter/trim your raw ChIP-seq reads in order to remove adapters and parts of reads with low quality. You can e.g. use [Trim Galore](https://github.com/FelixKrueger/TrimGalore/blob/master/Docs/Trim_Galore_User_Guide.md) to do this. 
 
 ## Step 4: Map reads to the graph
-If you want example reads for Drosophilia, you can download some from [ENCODE here](https://www.encodeproject.org/files/ENCFF888CHA/@@download/ENCFF888CHA.fastq.gz).
+Download example reads for the  Drosophilia Melanogaster SQZ transcription factor by clicking [this link](https://www.encodeproject.org/files/ENCFF156YTQ/@@download/ENCFF156YTQ.fastq.gz).
 
-Assuming you have your reads in reads.fq (fq.gz file ending is also fine), we simply call `vg map` to map our reads to the graph:
+Assuming you have your reads in ENCFF156YTQ.fastq.gz , we simply call `vg map` to map our reads to the graph:
 ```
-vg map -f reads.fq -x $graph_dir/wg.xg -g $graph_dir/wg.gcsa > mapped.gam
+vg map -f ENCFF156YTQ.fastq.gz -x $graph_dir/wg.xg -g $graph_dir/wg.gcsa > mapped.gam
 ```
-Change wg.xg and wg.gcsa to the file names of your indices. Mapping typically takes a few hours if run on a laptop. Note that `vg map` has a lot of parameters that can be tweaked, some of which might improve mapping (especially if mapping to a huge graph).
+Change wg.xg and wg.gcsa to the file names of your indices (you don't need to change if you are using our data). Mapping typically takes a few hours if run on a laptop. Note that `vg map` has a lot of parameters that can be tweaked, some of which might improve mapping (especially if mapping to a huge graph).
 
-If you also have a set of control reads, this is the time to also map these.
+To simplify this tutorial, we are not mapping control reads, but if you also have a set of control reads, this is the time to map these.
 
 ## Step 5: Filter your mapped reads
 `mapped.gam` now contains all your reads, also those that did not map well. We use `vg filter` to filter out bad mappings:
@@ -51,13 +53,14 @@ If you also have a set of control reads, this is the time to also map these.
 vg filter -r 0.95 -s 2.0 -q 60 -fu mapped.gam > filtered.gam
 ```
 
-Again, you can play around with the different parameters of `vg filter`. We don't go into details on what these mean here. If you have a control track, make sure to also filter that. Filtering will typically take 5-30 minutes.
+You can play around with the different parameters of `vg filter`. We don't go into details on what these mean here. If you have a control track, make sure to also filter that one. Filtering can take typically take 10-30 minutes.
 
 ## Step 6: Convert your filtered reads to json
 Graph Peak Caller only accepts mapped reads in JSON format, since Python Proto is very slow compared to JSON. Converting to json using vg is simple:
 ```
 vg view -aj filtered.gam > filtered.json
 ```
+This cantake 10-20 minutes.
 
 ## Step 7: Split reads by chromosome
 
