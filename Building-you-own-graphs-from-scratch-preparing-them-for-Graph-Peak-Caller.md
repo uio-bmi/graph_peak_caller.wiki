@@ -20,7 +20,7 @@ Linear maps are required by Graph Peak Caller in order to estimate the backgroun
 for chr in $(seq 1 5);
 do
      vg snarls $chr.vg > $chr.snarls
-     graph_pak_caller create_linear_map $chr.nobg $chr.snarls linear_map_$chr
+     graph_peak_caller create_linear_map $chr.nobg $chr.snarls linear_map_$chr
 done
 ```
 
