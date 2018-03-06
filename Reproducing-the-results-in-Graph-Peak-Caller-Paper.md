@@ -21,3 +21,5 @@ Make sure you have *vg* and *Fimo* installed and available in your path.
 
 Now, reproducing the results can be done by running `./jenkins.sh` (from the tests/benchmarking) directory, but before doing that, edit line 3 and 4 of that file by changing the data directories to the directories where you extracted the data you downloaded.
 
+Version 2.1.1.20160309 of Macs2 and version v1.6.0-506-gbf9b6f0 of vg was used to generate the results in the paper.
+
