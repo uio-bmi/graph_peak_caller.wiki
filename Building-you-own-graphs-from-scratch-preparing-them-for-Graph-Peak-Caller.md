@@ -27,7 +27,7 @@ done
 ### Finding start and end nodes
 Graph Peak Caller also has a script for splitting reads into separate files for each chromosome. If you want to use that, you will need to find the start and end node of each graph (this is quick to run):
 ```
-for chr in $(seq 1 5;);
+for chr in $(seq 1 5);
 do
     vg stats -r $chr.vg  | awk '{print $2}' > node_range_$chr.txt
 done
@@ -36,7 +36,7 @@ done
 ### Creating an indexed path through each graph
 This is optional and not needed for peak calling. However, it is required if you want to analyse graph peaks to linear peaks.
 ```
-for chr in $(seq 16 21; echo X; echo Y);
+for chr in $(seq 1 5);
 do
     graph_peak_caller find_linear_path $chr.json $chr.nobg $chr ${chr}_linear_pathv2.interval &
 done
