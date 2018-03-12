@@ -10,7 +10,7 @@ We convert the vg graphs to json and create ob graphs:
 for chr in $(seq 1 5);
 do
     vg view -Vj $chr.vg > $chr.json
-    graph_peak_caller create_ob_graph $chr.json $chr.nobg
+    graph_peak_caller create_ob_graph $chr.json
 done
 ```
 
@@ -20,7 +20,7 @@ Linear maps are required by Graph Peak Caller in order to estimate the backgroun
 for chr in $(seq 1 5);
 do
      vg snarls $chr.vg > $chr.snarls
-     graph_peak_caller create_linear_map $chr.nobg $chr.snarls linear_map_$chr
+     graph_peak_caller create_linear_map -g $chr.nobg -o linear_map_$chr $chr.snarls 
 done
 ```
 
