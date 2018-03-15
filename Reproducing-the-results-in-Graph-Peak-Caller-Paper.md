@@ -1,25 +1,27 @@
 The results presented in the Graph Peak Caller Paper are produced through Jenkins, and are re-run every night. The latest experiment report is available [here](http://ivarg.ddns.net:8080/job/graph_peak_caller_benchmarks/HTML_Report/).
 
-If you wish to re-run these experiments yourself. If running the Human experiments, you should have a system with at least 100 GB of RAM. If only running the Drosophila Melanogaster experiments, a laptop should suffice.
+If you wish to re-run these experiments yourself, or get a quick access to the scripts used, you can easily pull our docker repository. All the experiments on Arabidopsis Thaliana should be possible to run on a normal laptop as long as there is enough disk space to store the raw fastq reads and alignments (which quickly will be a few hundre gigabytes). However, it is easy to only run a subset of the transcription factors.
 
-Start by cloning this repository:
-
+## Step 1: Pull our docker repository
 ```
-git clone https://github.com/uio-bmi/graph_peak_caller.git
+docker pull ivargr/graph_peak_caller
+```
+If you don't have docker installed, check out [these instructions](https://docs.docker.com/install/).
+
+## Step 2: Run the docker container
+This can e.g. by done by doing:
+```
+docker run -it ivargr/graph_peak_caller
 ```
 
-We are running from the tests/benchmarking directory:
+You are now inside the "virtual machine" where all software and data is.
+
+## Step 3: Start the analysis
+Navigate to the Graph Peak Caller benchmark directory and run the jenkins.sh script (this is the same that is run on our jenkins server every night):
 ```
-cd graph_peak_caller/tests/benchmarking
+cd /home/graph_peak_caller/benchmarking/
+./jenkins.sh /home/data/tair/
 ```
 
-Collect the data for Drosophila Melanogaster and Human from these urls:
-* Drosophila Melanogaster: https://hyperbrowser.uio.no/graph-peak-caller/static/graph_peak_caller_data/drosophila_melanogaster.tar.gz
-* Human: https://hyperbrowser.uio.no/graph-peak-caller/static/graph_peak_caller_data/human.tar.gz
-
-Make sure you have *vg* and *Fimo* installed and available in your path.
-
-Now, reproducing the results can be done by running `./jenkins.sh` (from the tests/benchmarking) directory, but before doing that, edit line 3 and 4 of that file by changing the data directories to the directories where you extracted the data you downloaded.
-
-Version 2.1.1.20160309 of Macs2 and version v1.6.0-506-gbf9b6f0 of vg was used to generate the results in the paper.
+Note that you can edit the `jenkins.sh` file as you want. For instance, you can comment out lines so that you only are running one or a few transcription factors. Running everything on a laptop might take a day or two. This will be a lot faster on a cluster or server with access to multiple cores, as `vg map` can use all available cores.
 
