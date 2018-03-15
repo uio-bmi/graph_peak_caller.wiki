@@ -25,5 +25,5 @@ cd /home/graph_peak_caller/benchmarking/
 
 Note that you can edit the `jenkins.sh` file as you want. For instance, you can comment out lines so that you only are running one or a few transcription factors. Running everything on a laptop might take a day or two. This will be a lot faster on a cluster or server with access to multiple cores, as `vg map` can use all available cores.
 
-# Step 4: Results
+## Step 4: Results
 The html-report containing the figures and table shown in the paper will be created in the `/home/graph_peak_caller/benchmarking/figures_tables/` directory. All data files, peaks etc will be in the `benchmarking/data/` directory.
