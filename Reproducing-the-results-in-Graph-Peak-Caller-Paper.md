@@ -29,4 +29,4 @@ Note that you can edit the `jenkins.sh` file as you want. For instance, you can 
 Note that you can also run the Drosophila Melanogaster and human experiments by downloading their data and sending in the additional data paths as arguments to jenkins.sh like this: `jenkins.sh /data/arabidopsis/ /path/to/drosophila/ /path/to/human/`.
 
 ## Step 4: Results
-The html-report containing the figures and table shown in the paper will be created in the `/home/graph_peak_caller/benchmarking/figures_tables/` directory. All data files, peaks etc will be in the `benchmarking/data/` directory.
+The html-report containing the figures and table shown in the paper will be created in the `/home/graph_peak_caller/benchmarking/figures_tables/` directory. All data files, peaks etc will be in the `/home/graph_peak_caller/benchmarking/data/` directory.
