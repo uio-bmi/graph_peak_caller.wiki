@@ -6,7 +6,7 @@ If you wish to re-run these experiments yourself, or get a quick access to the s
 ```
 docker pull ivargr/graph_peak_caller
 ```
-If you don't have docker installed, check out [these instructions](https://docs.docker.com/install/).
+If you don't have docker installed, check out [these instructions](https://docs.docker.com/install/). On Ubuntu, you should be able to install Docker easily with `sudo apt install docker.io`.
 
 ## Step 2: Run the docker container
 This can e.g. by done by doing:
