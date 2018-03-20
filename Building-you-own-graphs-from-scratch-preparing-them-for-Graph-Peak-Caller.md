@@ -14,16 +14,6 @@ do
 done
 ```
 
-### Creating linear maps
-Linear maps are required by Graph Peak Caller in order to estimate the background signal. The following creates the linear maps:
-```
-for chr in $(seq 1 5);
-do
-     vg snarls $chr.vg > $chr.snarls
-     graph_peak_caller create_linear_map -g $chr.nobg -o linear_map_$chr $chr.snarls 
-done
-```
-
 ### Finding start and end nodes
 Graph Peak Caller also has a script for splitting reads into separate files for each chromosome. If you want to use that, you will need to find the start and end node of each graph (this is quick to run):
 ```
