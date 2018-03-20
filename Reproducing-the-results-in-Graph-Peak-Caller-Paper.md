@@ -20,10 +20,13 @@ You are now inside the "virtual machine" where all software and data is.
 Navigate to the Graph Peak Caller benchmark directory and run the jenkins.sh script (this is the same that is run on our jenkins server every night):
 ```
 cd /home/graph_peak_caller/benchmarking/
-./jenkins.sh /home/data/tair/
+git pull origin master  # To make sure you have newest code, alternative checkout the version you want to use
+./jenkins.sh /home/data/arabidopsis/
 ```
 
 Note that you can edit the `jenkins.sh` file as you want. For instance, you can comment out lines so that you only are running one or a few transcription factors. Running everything on a laptop might take a day or two. This will be a lot faster on a cluster or server with access to multiple cores, as `vg map` can use all available cores.
+
+Note that you can also run the Drosophila Melanogaster and human experiments by downloading their data and sending in the additional data paths as arguments to jenkins.sh like this: `jenkins.sh /data/arabidopsis/ /path/to/drosophila/ /path/to/human/`.
 
 ## Step 4: Results
 The html-report containing the figures and table shown in the paper will be created in the `/home/graph_peak_caller/benchmarking/figures_tables/` directory. All data files, peaks etc will be in the `benchmarking/data/` directory.
