@@ -105,13 +105,12 @@ echo $fragment_length
 echo $read_length
 ```
 
-You can now start peak calling for all your chromosomes by running the following script. Note the `&` at the end of the line, which means that peak calling for each chromosome will start as a separate background process. Omit this if you do not want to run each chromosome in parallel. If you have a control track, change the second `filtered.json` to the name of your control read file (without file ending), and change `False` to `True`. You can always type `graph_peak_caller callpeaks_whole_genome` for an overview of the different parameters.
+You can now start peak calling for all your chromosomes by running the following script. Note the `&` at the end of the line, which means that peak calling for each chromosome will start as a separate background process. Omit this if you do not want to run each chromosome in parallel. If you have a control track, make sure to include `-c control_` (without file ending). You can always type `graph_peak_caller callpeaks_whole_genome` for an overview of the different parameters.
 ```
 for chromosome in $(echo $chromosomes | tr "," "\n")
 do
-    graph_peak_caller callpeaks_whole_genome $chromosome $graph_dir/ $graph_dir/ \
-            $graph_dir/linear_map_ filtered_ filtered_ "" False \
-            $fragment_length $read_length True $unique_reads $genome_size &
+    graph_peak_caller callpeaks_whole_genome -d $graph_dir/ -s filtered_  -n "" \
+            -f $fragment_length -r $read_length -p True -u $unique_reads -g $genome_size $chromosome &
 done
 ```
 
@@ -126,11 +125,9 @@ You now have a set of files containing the p-values. In the final step, we are s
 for chromosome in $(echo $chromosomes | tr "," "\n")
 do
 	graph_peak_caller callpeaks_whole_genome_from_p_values \
-                $chromosome $graph_dir/ "" False $fragment_length $read_length &
+                -d $graph_dir/ -n "" -f $fragment_length -r $read_length $chromosome &
 done
 ```
-
-This should only take a few minutes, even for the big chromosomes.
 
 ## Optional: Merge your peaks into a single fasta file
 You now have a set of peaks for each chromosome. We can merge these into a single sorted file of all peaks:
