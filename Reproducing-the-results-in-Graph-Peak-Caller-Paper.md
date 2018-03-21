@@ -29,7 +29,7 @@ Choose one of the two following guides, depending on whether you want to run a s
 If you want to use the docker repository to call peaks on a specific TF, or you want to reproduce the results for a given TF, the following shows you how. This example call peaks on the ERF115 TF:
 ```
 arabidopsis_graph_dir=/home/data/arabidopsis/
-./simple_chip_seq_pipeline.sh SRR931836 1 ARABIDOPSIS_ERF115 1,2,3,4,5 135000000 $arabidopsis_graph_dir/reference1-5.fa $arabidopsis_graph_dir/wg.xg $arabidopsis_graph_dir/wg.gcsa $arabidopsis_graph_dir/ &
+./simple_chip_seq_pipeline.sh SRR931836 1 ARABIDOPSIS_ERF115 1,2,3,4,5 135000000 $arabidopsis_graph_dir/reference1-5.fa $arabidopsis_graph_dir/wg.xg $arabidopsis_graph_dir/wg.gcsa $arabidopsis_graph_dir/ 
 ```
 
 The above command will run our simple chip seq pipeline using NCBI data with accession number `SRR931836`. You can of course change this to something else. `1` is the replicate number (set to 1 if there is only one replicate). `135000000` is the genome size, and `1,2,3,4,5` are the chromosomes we will run on.  
