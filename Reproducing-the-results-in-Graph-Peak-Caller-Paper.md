@@ -30,3 +30,7 @@ Note that you can also run the Drosophila Melanogaster and human experiments by 
 
 ## Step 4: Results
 The html-report containing the figures and table shown in the paper will be created in the `/home/graph_peak_caller/benchmarking/figures_tables/` directory. All data files, peaks etc will be in the `/home/graph_peak_caller/benchmarking/data/` directory.
+
+--
+
+NB: When running the `jenkins.sh` script, a lot of data files will be written to `/home/graph_peak_caller/benchmarking/data/`. If the process for some reason has to be stopped or is interrupted, and you have to start over again, it will often work just to run the command again, and the pipeline script will continue where it left of. However, if this seems to cause errors, you can always delete the whole contents of the data-directory and start over again.
