@@ -26,7 +26,7 @@ git pull origin master  # To make sure you have newest code, alternative checkou
 Choose one of the two following guides, depending on whether you want to run a single transcription factor (TF), or everything.
 
 ### Option 1: Run just a single transcription factor
-If you want to use the docker repository to call peaks on a specific TF, or you want to reproduce the results for a given TF, the following shows you how. This example uses ERF115 TF:
+If you want to use the docker repository to call peaks on a specific TF, or you want to reproduce the results for a given TF, the following shows you how. This example call peaks on the ERF115 TF:
 ```
 arabidopsis_graph_dir=/home/data/arabidopsis/
 ./simple_chip_seq_pipeline.sh SRR931836 1 ARABIDOPSIS_ERF115 1,2,3,4,5 135000000 $arabidopsis_graph_dir/reference1-5.fa $arabidopsis_graph_dir/wg.xg $arabidopsis_graph_dir/wg.gcsa $arabidopsis_graph_dir/ &
