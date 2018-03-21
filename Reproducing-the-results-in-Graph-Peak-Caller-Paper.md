@@ -17,7 +17,40 @@ docker run -it ivargr/graph_peak_caller
 You are now inside the "virtual machine" where all software and data is.
 
 ## Step 3: Start the analysis
-Navigate to the Graph Peak Caller benchmark directory and run the jenkins.sh script (this is the same that is run on our jenkins server every night):
+Start by navigating to the graph peak caller directory:
+```
+cd /home/graph_peak_caller/benchmarking/
+git pull origin master  # To make sure you have newest code, alternative checkout the version you want to use
+```
+
+Choose one of the two following guides, depending on whether you want to run a single transcription factor (TF), or everything.
+
+### Option 1: Run just a single transcription factor
+If you want to use the docker repository to call peaks on a specific TF, or you want to reproduce the results for a given TF, the following shows you how. This example uses ERF115 TF:
+```
+arabidopsis_graph_dir=/home/data/arabidopsis/
+./simple_chip_seq_pipeline.sh SRR931836 1 ARABIDOPSIS_ERF115 1,2,3,4,5 135000000 $arabidopsis_graph_dir/reference1-5.fa $arabidopsis_graph_dir/wg.xg $arabidopsis_graph_dir/wg.gcsa $arabidopsis_graph_dir/ &
+```
+
+The above command will run our simple chip seq pipeline using NCBI data with accession number `SRR931836`. You can of course change this to something else. `1` is the replicate number (set to 1 if there is only one replicate). `135000000` is the genome size, and `1,2,3,4,5` are the chromosomes we will run on.  
+
+Running this will take a few hours. Most of the time is spent on downloading the data and running `vg map`. When it is done, you can run the analysis scripts from the same directory to get motif enrichment plots and comparison results with MACS2:
+```
+arabidopsis_graph_dir=/home/data/arabidopsis/
+./analyse_peak_calling_results.sh  SRR931836 1 ARABIDOPSIS_ERF115 1,2,3,4,5 https://hyperbrowser.uio.no/graph-peak-caller/static/graph_peak_caller_data/motifs/ARABIDOPSIS_ERF115.meme $arabidopsis_graph_dir/ $arabidopsis_graph_dir/reference1-5.fa 135000000 &
+```
+
+This takes a few minutes. When done, there will be a txt file and a figure in the `/home/graph_peak_caller/benchmarking/figures_tables` directory.
+
+You can compile a nice html report (formated similar to what is shown in the manuscript) like this:
+```
+wget -O figures_tables/bootstrap.min.css https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css
+python3 generate_jenkins_report.py ARABIDOPSIS_ERF115
+```
+
+
+### Option 2: Reproduce all the results
+Simplu run the jenkins.sh script (this is the same that is run on our jenkins server every night):
 ```
 cd /home/graph_peak_caller/benchmarking/
 git pull origin master  # To make sure you have newest code, alternative checkout the version you want to use
