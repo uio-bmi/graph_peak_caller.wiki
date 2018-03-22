@@ -50,7 +50,7 @@ python3 generate_jenkins_report.py ARABIDOPSIS_ERF115
 
 
 ### Option 2: Reproduce all the results
-Simplu run the jenkins.sh script (this is the same that is run on our jenkins server every night):
+Simply run the jenkins.sh script (this is the same that is run on our jenkins server every night):
 ```
 cd /home/graph_peak_caller/benchmarking/
 git pull origin master  # To make sure you have newest code, alternative checkout the version you want to use
