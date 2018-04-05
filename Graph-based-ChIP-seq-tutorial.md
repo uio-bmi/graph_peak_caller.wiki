@@ -28,7 +28,7 @@ fragment_length=230  # Change this number to the fragment length of your raw rea
 graph_dir=path/to/your/graphs/  # This is where you extracted the graphs
 ```
 
-Use read length 50 and fragment 240 if you want to use our Drosophila Melanogaster example data. If you don't know the fragment length of your raw reads and you don't care about perfect results, you can choose an arbitrary number (e.g. 200). You can also use `macs predictd -t you_reads.fq` to let Macs predict the fragment length. 
+Use read length 50 and fragment 240 if you want to use our Drosophila Melanogaster example data. If you don't know the fragment length (also called shift) of your raw reads, Graph Peak Caller can estimate it. See description later in this guide).
 
 `graph_dir` should be the directory where you have all your graph files (.nobg files, vg json files etc).
 
@@ -88,6 +88,8 @@ For Arabidopsis Thaliana, use:
 chromosomes="1,2,3,4,5"
 ```
 
+If you don't have a fragment length now, you can let Graph Peak Caller estimate it by calling `graph_peak_caller estimate_shift $chromosomes $graph_dir/ filtered 5 100` where filtered is the base name of your sample alignments. Set `fragment_length=` the number outputed from that command (shift).
+
 ### Run peak calling until p-values are computed
 Since we are splitting the peak calling into a separate process for each chromosome, we ned to send in the total number of unique reads (for all chromosomes) and total genome size in order for Graph Peak Caller to correctly predict the background signal. Run this to get the number of unique reads:
 ```
@@ -105,12 +107,12 @@ echo $fragment_length
 echo $read_length
 ```
 
-You can now start peak calling for all your chromosomes by running the following script. Note the `&` at the end of the line, which means that peak calling for each chromosome will start as a separate background process. Omit this if you do not want to run each chromosome in parallel. If you have a control track, make sure to include `-c control_` (without file ending). You can always type `graph_peak_caller callpeaks_whole_genome` for an overview of the different parameters.
+You can now start peak calling for all your chromosomes by running the following script. Note the `&` at the end of the line, which means that peak calling for each chromosome will start as a separate background process. Omit this if you do not want to run each chromosome in parallel. If you have a control track, make sure to include `-c control_` (without file ending). You can always type `graph_peak_caller callpeaks` for an overview of the different parameters.
 ```
 for chromosome in $(echo $chromosomes | tr "," "\n")
 do
-    graph_peak_caller callpeaks_whole_genome -d $graph_dir/ -s filtered_  -n "" \
-            -f $fragment_length -r $read_length -p True -u $unique_reads -g $genome_size $chromosome &
+    graph_peak_caller callpeaks -g $graph_dir/$chromosome.nobg -s filtered_$chromosome.json  -n "" \
+            -f $fragment_length -r $read_length -p True -u $unique_reads -G $genome_size &
 done
 ```
 
