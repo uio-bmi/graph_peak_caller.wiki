@@ -43,7 +43,7 @@ Note that I'm passing multiple `.vg` files to `vg ids`. These are treated as if 
 
 Now that the `.vg` files contain a single graph with a coherent node id system, we can convert them into a single database that contains both the graph itself and kmers of the graph.
 
-You will need 60G of disk to store this index pair, but several terabytes to build it (1.5T) plus a lot of I/O bandwidth. Both indexing processes will require a large amount of memory (up to ~200G for xg), and you may wish to distribute parts of the GCSA indexing over a cluster to complete in a reasonable amount of wallclock time.
+For a human reference graph, you will need 60G of disk to store this index pair, but several terabytes to build it (1.7T) plus a lot of I/O bandwidth. Both indexing processes will require a large amount of memory (up to ~200G for xg), and you may wish to distribute parts of the GCSA indexing over a cluster to complete in a reasonable amount of wallclock time.
 
 We build the xg index in one step:
 
@@ -68,4 +68,4 @@ Although it masks regions of the graph, the complexity reduction does not destro
 vg index -g wg.gcsa $(for i in $(seq 22; echo X; echo Y); do echo $i.pruned.vg; done)
 ```
 
-This takes about 32 hours on a 32 core system. The resulting GCSA2 index will be named `wg.gcsa` and the LCP array stored as `wg.gcsa.lcp`. In this case we've done 3 rounds of prefix doubling (16 to 32, 32 to 64, and 64 to 128), so the index will allow queries of up to length 128. We need many terabytes of I/O to build the index, but only around 100G of RAM at peak.  **Important**: The location of the temporary files created for this process is specified using the TMPDIR environment variable. Make sure it is set to a volume a couple of terabytes of free space. 
+For a human reference graph, this takes about 32 hours on a 32 core system. The resulting GCSA2 index will be named `wg.gcsa` and the LCP array stored as `wg.gcsa.lcp`. In this case we've done 3 rounds of prefix doubling (16 to 32, 32 to 64, and 64 to 128), so the index will allow queries of up to length 128. We need many terabytes of I/O to build the index, but only around 100G of RAM at peak.  **Important**: The location of the temporary files created for this process is specified using the TMPDIR environment variable. Make sure it is set to a volume a couple of terabytes of free space. 
