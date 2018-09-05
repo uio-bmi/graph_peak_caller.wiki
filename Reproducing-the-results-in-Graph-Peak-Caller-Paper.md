@@ -3,6 +3,11 @@ The results presented in the Graph Peak Caller Paper are produced through Jenkin
 If you wish to re-run these experiments yourself, or get a quick access to the scripts used, you can easily pull our docker repository. All the experiments on Arabidopsis Thaliana should be possible to run on a normal laptop as long as there is enough disk space to store the raw fastq reads and alignments (which quickly will be a few hundre gigabytes). However, it is easy to only run a subset of the transcription factors.
 
 ## Step 1: Pull our docker repository
+To get the specific version of the Docker repository used to produce the results in the manuscripts, run:
+```
+docker pull ivargr/graph_peak_caller@sha256:62cc64786edd60c47e6a22bbd54f58252c1cb6ae5262a0b028969565fc2a1915
+```
+... or to get the latest version of the Docker repository run:
 ```
 docker pull ivargr/graph_peak_caller
 ```
