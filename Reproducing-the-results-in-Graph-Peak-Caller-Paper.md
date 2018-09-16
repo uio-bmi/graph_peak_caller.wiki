@@ -5,7 +5,7 @@ If you wish to re-run these experiments yourself, or get a quick access to the s
 ## Step 1: Pull our docker repository
 To get the specific version of the Docker repository used to produce the results in the manuscripts, run:
 ```
-docker pull ivargr/graph_peak_caller@sha256:62cc64786edd60c47e6a22bbd54f58252c1cb6ae5262a0b028969565fc2a1915
+docker pull ivargr/graph_peak_caller@sha256:e3f80fb93dada1d7164897eaaab6ab37e9e94477dc59bda682587edd5874d00e
 ```
 ... or to get the latest version of the Docker repository run:
 ```
