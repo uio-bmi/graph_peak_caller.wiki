@@ -28,7 +28,7 @@ This is optional and not needed for peak calling. However, it is required if you
 ```
 for chr in $(seq 1 5);
 do
-    graph_peak_caller find_linear_path $chr.json $chr.nobg $chr ${chr}_linear_pathv2.interval &
+    graph_peak_caller find_linear_path -g $chr.nobg $chr.json $chr ${chr}_linear_pathv2.interval &
 done
 ```
 
